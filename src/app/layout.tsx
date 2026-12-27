@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: language === "en" ? "Hi, I'm Nicolas Silva" : metadata.title,
     description: metadata.description,
-    icons: { icon: "/images/favicon.ico" },
+    icons: { icon: "/icon.svg" },
   };
 }
 
@@ -37,9 +37,7 @@ export default async function RootLayout({
           <NProgressLoader />
           <div className="mx-auto flex w-full max-w-[90rem] flex-1 flex-col gap-8 px-4 py-6 sm:px-6 md:gap-10 md:py-8 lg:px-8 xl:px-10">
             <Header />
-            <main className="min-w-0 flex-1 py-4 md:py-6">
-              {children}
-            </main>
+            <main className="min-w-0 flex-1 py-4 md:py-6">{children}</main>
             <Footer />
           </div>
         </I18nProvider>
