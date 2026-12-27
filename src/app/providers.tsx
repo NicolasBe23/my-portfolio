@@ -1,56 +1,28 @@
 "use client";
 
-import { I18nextProvider } from "react-i18next";
+import { useState } from "react";
 import { createInstance } from "i18next";
-import { initReactI18next } from "react-i18next";
-import resourcesToBackend from "i18next-resources-to-backend";
-import { getOptions, languages } from "../../public/i18n/settings";
-import { useEffect, useState } from "react";
+import { I18nextProvider, initReactI18next } from "react-i18next";
+import { getI18nOptions, type Language } from "@/lib/i18n/config";
+import type { TranslationResources } from "@/lib/i18n/resources";
 
-function getPreferredLanguage(): string {
-  if (typeof window !== "undefined") {
-    const savedLanguage = localStorage.getItem("preferred-language");
-    if (savedLanguage && languages.includes(savedLanguage)) {
-      return savedLanguage;
-    }
-  }
+type I18nProviderProps = {
+  children: React.ReactNode;
+  language: Language;
+  resources: TranslationResources;
+};
 
-  if (typeof window !== "undefined") {
-    const browserLanguage = navigator.language.split("-")[0];
-    if (languages.includes(browserLanguage)) {
-      return browserLanguage;
-    }
-  }
-
-  return "en";
-}
-
-export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [i18n, setI18n] = useState<ReturnType<typeof createInstance> | null>(
-    null
-  );
-
-  useEffect(() => {
+export function I18nProvider({
+  children,
+  language,
+  resources,
+}: I18nProviderProps) {
+  const [i18n] = useState(() => {
     const instance = createInstance();
-    const preferredLanguage = getPreferredLanguage();
-
-    instance
-      .use(initReactI18next)
-      .use(
-        resourcesToBackend(
-          (language: string, namespace: string) =>
-            import(`../../public/i18n/locales/${language}/${namespace}.json`)
-        )
-      )
-      .init(getOptions(preferredLanguage))
-      .then(() => {
-        setI18n(instance);
-      });
-  }, []);
-
-  if (!i18n) {
-    return <div>{children}</div>;
-  }
+    instance.use(initReactI18next);
+    void instance.init({ ...getI18nOptions(language), resources });
+    return instance;
+  });
 
   return <I18nextProvider i18n={i18n}>{children}</I18nextProvider>;
 }

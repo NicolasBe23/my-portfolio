@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import {
   Tooltip,
   TooltipTrigger,
@@ -11,15 +10,7 @@ import { useTranslation } from "react-i18next";
 import { footerSocialLinks } from "@/constants";
 
 export default function Footer() {
-  const [mounted, setMounted] = useState(false);
   const { t } = useTranslation();
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return null;
-  }
 
   const tooltipContent = footerSocialLinks.map((item) => ({
     href: item.href,

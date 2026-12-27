@@ -28,7 +28,7 @@ export default function Projects() {
         </h1>
       </div>
 
-      <div className="w-full max-w-6xl px-4">
+      <div className="w-full max-w-none px-0">
         <Carousel
           opts={{
             align: "start",

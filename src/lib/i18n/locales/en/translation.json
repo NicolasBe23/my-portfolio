@@ -2,7 +2,48 @@
   "navigation": {
     "projects": "Projects",
     "contact": "Contact",
-    "resume": "Resume"
+    "resume": "Resume",
+    "home": "Nicolas Silva, home",
+    "label": "Main navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "hero": {
+    "eyebrow": "Hello, I'm",
+    "role": "Full-Stack Developer",
+    "intro": "I build accessible, high-performing web applications with thoughtful interfaces.",
+    "projects": "View projects",
+    "contact": "Get in touch"
+  },
+  "toolkit": {
+    "label": "MY TOOLKIT",
+    "title": "Technologies I use.",
+    "description": "Tools and technologies that are part of my work in web development.",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "toolsWorkflow": "Tools & Workflow"
+    }
+  },
+  "about": {
+    "eyebrow": "ABOUT ME",
+    "title": "A developer who enjoys turning ideas into useful products.",
+    "educationLabel": "Education",
+    "experience": "My experience includes frontend development, supported by full-stack knowledge for building web applications across the stack.",
+    "competencies": {
+      "fullStack": {
+        "title": "Full Stack Development",
+        "description": "Building complete solutions from frontend to backend."
+      },
+      "problemSolving": {
+        "title": "Problem Solving",
+        "description": "Turning complex requirements into simple, effective solutions."
+      },
+      "continuousLearning": {
+        "title": "Continuous Learning",
+        "description": "Always exploring new tools and improving my skills."
+      }
+    }
   },
   "metadata": {
     "title": "Nicolas Silva",
@@ -18,25 +59,27 @@
     }
   },
   "experience": {
-    "title": "Experience",
+    "eyebrow": "EXPERIENCE",
+    "title": "My professional journey.",
+    "intro": "My experience has grown from customer-facing work to frontend development and web systems.",
     "stack": "Stack",
 
     "dates": {
-      "freelancer": "2025 - Present",
-      "inflightit": "Feb - Jul - 2025",
-      "otica": "2021 - 2023"
+      "freelancer": "2025 – Present",
+      "inflightit": "Feb – Jul 2025",
+      "otica": "2021 – 2023"
     },
 
     "companies": {
       "inflightit": {
         "name": "InflightIT",
-        "role": "Internship",
+        "role": "Internship / Front End Developer",
         "description": "Development of software and web systems."
       },
 
       "otica-gireh": {
         "name": "Otica Girêh",
-        "role": "Seller",
+        "role": "Sales",
         "description": "Provided in-person customer service and product guidance (optical lenses and frames)."
       },
 
@@ -51,6 +94,19 @@
     "title": "Projects",
     "see-project": "See project",
     "swipe-to-see-more": "Swipe to see more",
+    "featuredEyebrow": "SELECTED WORK",
+    "featuredTitle": "Projects that deliver value.",
+    "featuredDescription": "A selection of web projects I've developed across different areas.",
+    "viewMore": "View more projects",
+    "technologies": "Technologies",
+    "categories": {
+      "eyeCare": "Eye care",
+      "legalManagement": "Legal management",
+      "foodDelivery": "Food delivery",
+      "chatbot": "Chatbot",
+      "productivity": "Productivity",
+      "mobileApp": "Mobile app"
+    },
     "eye-connect": {
       "title": "Eye Connect",
       "description": "Web project developed in Next.js for customer registration and management of ophthalmology consultations, with a focus on efficiency and usability.",

@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { Send } from "lucide-react";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
+import { Toaster } from "@/components/ui/sonner";
 
 export default function Message() {
   const [isLoading, setIsLoading] = useState(false);
@@ -42,6 +43,7 @@ export default function Message() {
   };
 
   return (
+    <>
     <form
       ref={form}
       onSubmit={sendEmail}
@@ -106,5 +108,7 @@ export default function Message() {
         )}
       </Button>
     </form>
+    <Toaster />
+    </>
   );
 }

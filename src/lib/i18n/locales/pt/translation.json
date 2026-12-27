@@ -2,7 +2,48 @@
   "navigation": {
     "projects": "Projetos",
     "contact": "Contato",
-    "resume": "Currículo"
+    "resume": "Currículo",
+    "home": "Nicolas Silva, página inicial",
+    "label": "Navegação principal",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu"
+  },
+  "hero": {
+    "eyebrow": "Olá, eu sou",
+    "role": "Desenvolvedor Full-Stack",
+    "intro": "Desenvolvo aplicações web acessíveis e rápidas, com interfaces cuidadas.",
+    "projects": "Ver projetos",
+    "contact": "Fale comigo"
+  },
+  "toolkit": {
+    "label": "MEU KIT DE FERRAMENTAS",
+    "title": "Tecnologias que utilizo.",
+    "description": "Ferramentas e tecnologias que fazem parte do meu trabalho no desenvolvimento web.",
+    "categories": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "toolsWorkflow": "Ferramentas e fluxo de trabalho"
+    }
+  },
+  "about": {
+    "eyebrow": "SOBRE MIM",
+    "title": "Um desenvolvedor que gosta de transformar ideias em produtos úteis.",
+    "educationLabel": "Formação",
+    "experience": "Tenho experiência em desenvolvimento Frontend e conhecimentos Full Stack para criar aplicações web completas.",
+    "competencies": {
+      "fullStack": {
+        "title": "Desenvolvimento Full Stack",
+        "description": "Desenvolvimento de soluções completas, do frontend ao backend."
+      },
+      "problemSolving": {
+        "title": "Resolução de problemas",
+        "description": "Transformo requisitos complexos em soluções simples e eficazes."
+      },
+      "continuousLearning": {
+        "title": "Aprendizagem contínua",
+        "description": "Exploro novas ferramentas e continuo a desenvolver as minhas competências."
+      }
+    }
   },
   "metadata": {
     "title": "Nicolas Silva",
@@ -18,19 +59,21 @@
     }
   },
   "experience": {
-    "title": "Experiência",
+    "eyebrow": "EXPERIÊNCIA",
+    "title": "Minha trajetória profissional.",
+    "intro": "A minha experiência evoluiu do atendimento ao cliente para o desenvolvimento Frontend e de sistemas web.",
     "stack": "Tecnologias",
 
     "dates": {
-      "freelancer": "2025 - Atual",
-      "inflightit": "Fev - Jul - 2025",
-      "otica": "2021 - 2023"
+      "freelancer": "2025 – Presente",
+      "inflightit": "Fev – Jul 2025",
+      "otica": "2021 – 2023"
     },
 
     "companies": {
       "inflightit": {
         "name": "InflightIT",
-        "role": "Estágio",
+        "role": "Estágio / Desenvolvedor Front End",
         "description": "Desenvolvimento de software e sistemas web."
       },
 
@@ -51,6 +94,19 @@
     "title": "Projetos",
     "see-project": "Ver projeto",
     "swipe-to-see-more": "Deslize para ver mais",
+    "featuredEyebrow": "TRABALHOS EM DESTAQUE",
+    "featuredTitle": "Projetos que entregam valor.",
+    "featuredDescription": "Uma seleção de projetos web que desenvolvi em diferentes áreas.",
+    "viewMore": "Ver mais projetos",
+    "technologies": "Tecnologias",
+    "categories": {
+      "eyeCare": "Saúde ocular",
+      "legalManagement": "Gestão jurídica",
+      "foodDelivery": "Delivery de comida",
+      "chatbot": "Chatbot",
+      "productivity": "Produtividade",
+      "mobileApp": "Aplicação móvel"
+    },
     "eye-connect": {
       "title": "Eye Connect",
       "description": "Projeto web desenvolvido em Next.js para cadastro de clientes e gerenciamento de consultas oftalmológicas, com foco em eficiência e usabilidade.",

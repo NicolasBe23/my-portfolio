@@ -5,6 +5,11 @@ export const projects = [
     descriptionKey: "projects.eye-connect.description",
     route: "/projects/see-project/eye-connect",
     status: "completed",
+    categoryKey: "projects.categories.eyeCare",
+    technologies: ["Next.js"],
+    featured: {
+      image: "/images/eyeconnect.png",
+    },
   },
   {
     id: "law-management",
@@ -12,6 +17,11 @@ export const projects = [
     descriptionKey: "projects.law-management.description",
     route: "/projects/see-project/law-management",
     status: "completed",
+    categoryKey: "projects.categories.legalManagement",
+    technologies: ["Next.js", "Strapi"],
+    featured: {
+      image: "/images/law-management-01.png",
+    },
   },
   {
     id: "food-delivery-web-app",
@@ -19,6 +29,11 @@ export const projects = [
     descriptionKey: "projects.food-delivery-web-app.description",
     route: "/projects/see-project/food-delivery-web-app",
     status: "completed",
+    categoryKey: "projects.categories.foodDelivery",
+    technologies: ["HTML", "CSS", "JavaScript"],
+    featured: {
+      image: "/images/fooddelivery.png",
+    },
   },
   {
     id: "gemini-chatbot-clone",
@@ -26,6 +41,9 @@ export const projects = [
     descriptionKey: "projects.gemini-chatbot-clone.description",
     route: "/projects/see-project/gemini-chatbot-clone",
     status: "completed",
+    categoryKey: "projects.categories.chatbot",
+    technologies: ["React", "Vite"],
+    featured: null,
   },
   {
     id: "chronos-pomodoro-timer",
@@ -33,6 +51,9 @@ export const projects = [
     descriptionKey: "projects.chronos-pomodoro-timer.description",
     route: "/projects/see-project/chronos-pomodoro-timer",
     status: "completed",
+    categoryKey: "projects.categories.productivity",
+    technologies: ["React", "Vite"],
+    featured: null,
   },
   {
     id: "movie-app-mobile",
@@ -40,5 +61,8 @@ export const projects = [
     descriptionKey: "projects.movie-app-mobile.description",
     route: "/projects/see-project/movie-app-mobile",
     status: "development",
+    categoryKey: "projects.categories.mobileApp",
+    technologies: ["React Native", "Expo"],
+    featured: null,
   },
 ];

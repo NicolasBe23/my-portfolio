@@ -1,85 +1,86 @@
 "use client";
 
-import React from "react";
 import { useTranslation } from "react-i18next";
-import "@/public/i18n";
 import { experiences } from "@/constants/experience";
 
-interface ExperienceProps {
-  dateKey: string;
-  companyKey: string;
-  stack?: string[];
-}
+type ExperienceRecord = (typeof experiences)[number];
 
-const ExperienceItem: React.FC<ExperienceProps> = ({
-  dateKey,
-  companyKey,
-  stack = [],
-}) => {
+function ExperienceItem({ dateKey, companyKey, stack }: ExperienceRecord) {
   const { t } = useTranslation();
 
   return (
-    <div className="relative pl-4 pb-8 md:pl-8 md:pb-12">
-      <div className="absolute left-0 top-0 h-full w-[1px] bg-zinc-800" />
-
-      <div className="absolute left-[-4px] top-0 h-2 w-2 rounded-full bg-zinc-800" />
-
-      <div className="flex flex-col gap-2 md:gap-4">
-        <span className="text-xs text-zinc-500 md:text-sm">{t(dateKey)}</span>
-
-        <div>
-          <h3 className="text-lg font-medium text-zinc-100 md:text-xl">
+    <li className="relative pb-8 pl-7 last:pb-0 before:absolute before:bottom-0 before:left-[5px] before:top-3 before:w-px before:bg-emerald-200 before:content-[''] last:before:hidden">
+      <span
+        aria-hidden="true"
+        className="absolute left-0 top-0.5 size-3 rounded-full border-[3px] border-[#f7faf7] bg-emerald-700 ring-1 ring-emerald-200"
+      />
+      <article>
+        <span className="inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800">
+          {t(dateKey)}
+        </span>
+        <div className="mt-3">
+          <h3 className="text-lg font-semibold tracking-tight text-slate-900 transition-colors hover:text-emerald-800 motion-reduce:transition-none sm:text-xl">
             {t(`experience.companies.${companyKey}.name`)}
           </h3>
-
-          <p className="text-base text-zinc-300 md:text-lg">
+          <p className="mt-0.5 text-sm font-medium text-slate-700 sm:text-base">
             {t(`experience.companies.${companyKey}.role`)}
           </p>
         </div>
-
-        <p className="text-sm text-zinc-400 md:text-base">
+        <p className="mt-2 text-sm leading-6 text-slate-600 sm:text-base">
           {t(`experience.companies.${companyKey}.description`)}
         </p>
-
         {stack.length > 0 && (
-          <div>
-            <p className="mb-2 text-zinc-300">{t("experience.stack")}:</p>
-
-            <div className="flex flex-wrap gap-2">
-              {stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded bg-zinc-800/50 px-3 py-1 text-sm text-zinc-300"
+          <div className="mt-4">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+              {t("experience.stack")}
+            </p>
+            <ul className="flex flex-wrap gap-2">
+              {stack.map((technology) => (
+                <li
+                  key={technology}
+                  className="max-w-full break-words rounded-lg border border-slate-200 bg-white/80 px-2.5 py-1 text-xs text-slate-600"
                 >
-                  {tech}
-                </span>
+                  {technology}
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         )}
-      </div>
-    </div>
+      </article>
+    </li>
   );
-};
+}
 
-const Experience = () => {
+export default function Experience() {
   const { t } = useTranslation();
 
   return (
-    <div className="py-8 md:py-16">
-      <div className="container mx-auto flex flex-col items-center justify-center px-2 md:px-4">
-        <h2 className="mb-8 text-2xl font-bold text-zinc-100 md:mb-12 md:text-3xl">
-          {t("experience.title")}
-        </h2>
+    <section
+      aria-labelledby="experience-title"
+      className="w-full rounded-[2rem] border border-emerald-950/10 bg-[#f7faf7] px-5 py-10 text-slate-950 sm:px-8 sm:py-12 lg:px-10"
+    >
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
+        <header className="max-w-lg">
+          <p className="text-xs font-semibold tracking-[0.2em] text-emerald-800 sm:text-sm">
+            {t("experience.eyebrow")}
+          </p>
+          <h2
+            id="experience-title"
+            className="mt-3 text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl"
+          >
+            {t("experience.title")}
+          </h2>
+          <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
+            {t("experience.intro")}
+          </p>
+        </header>
 
-        <div className="space-y-6 md:space-y-8">
+        <ol aria-label={t("experience.title")} className="min-w-0">
           {experiences.map((experience) => (
             <ExperienceItem key={experience.companyKey} {...experience} />
           ))}
-        </div>
+        </ol>
       </div>
-    </div>
+    </section>
   );
-};
-
-export default Experience;
+}
