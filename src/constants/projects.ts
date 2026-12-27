@@ -7,6 +7,7 @@ export const projects = [
     status: "completed",
     categoryKey: "projects.categories.eyeCare",
     technologies: ["Next.js"],
+    image: "/images/eyeconnect.png",
     featured: {
       image: "/images/eyeconnect.png",
     },
@@ -19,6 +20,7 @@ export const projects = [
     status: "completed",
     categoryKey: "projects.categories.legalManagement",
     technologies: ["Next.js", "Strapi"],
+    image: "/images/law-management-01.png",
     featured: {
       image: "/images/law-management-01.png",
     },
@@ -31,6 +33,7 @@ export const projects = [
     status: "completed",
     categoryKey: "projects.categories.foodDelivery",
     technologies: ["HTML", "CSS", "JavaScript"],
+    image: "/images/fooddelivery.png",
     featured: {
       image: "/images/fooddelivery.png",
     },
@@ -43,6 +46,7 @@ export const projects = [
     status: "completed",
     categoryKey: "projects.categories.chatbot",
     technologies: ["React", "Vite"],
+    image: "/images/gemini-chatbot-clone.png",
     featured: null,
   },
   {
@@ -53,6 +57,7 @@ export const projects = [
     status: "completed",
     categoryKey: "projects.categories.productivity",
     technologies: ["React", "Vite"],
+    image: "/images/chronos-pomodoro-timer.png",
     featured: null,
   },
   {
@@ -63,6 +68,7 @@ export const projects = [
     status: "development",
     categoryKey: "projects.categories.mobileApp",
     technologies: ["React Native", "Expo"],
+    image: "/images/movie-app-mobile-1.jpg",
     featured: null,
   },
 ];

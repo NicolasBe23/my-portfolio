@@ -1,14 +1,14 @@
 "use client";
 
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Send } from "lucide-react";
+import { toast } from "sonner";
+import { Toaster } from "@/components/ui/sonner";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Button } from "@/components/ui/button";
-import { useTranslation } from "react-i18next";
-import { Send } from "lucide-react";
-import { useRef, useState } from "react";
-import { toast } from "sonner";
-import { Toaster } from "@/components/ui/sonner";
 
 export default function Message() {
   const [isLoading, setIsLoading] = useState(false);
@@ -16,20 +16,19 @@ export default function Message() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const { t } = useTranslation();
-  const form = useRef<HTMLFormElement>(null);
 
-  const sendEmail = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const sendEmail = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     setIsLoading(true);
 
     try {
-      const res = await fetch("/api", {
+      const response = await fetch("/api", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, message }),
       });
 
-      if (!res.ok) throw new Error(t("message.error"));
+      if (!response.ok) throw new Error(t("message.error"));
 
       toast.success(t("message.success"));
       setName("");
@@ -44,71 +43,76 @@ export default function Message() {
 
   return (
     <>
-    <form
-      ref={form}
-      onSubmit={sendEmail}
-      className="flex flex-col gap-10 justify-center items-center"
-    >
-      <h1 className="text-2xl font-bold">{t("message.title")}</h1>
-      <p className="text-zinc-300">{t("message.description")}</p>
+      <section className="mx-auto w-full max-w-3xl rounded-[2rem] border border-emerald-950/10 bg-[#f7faf7] px-5 py-8 text-slate-950 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
+        <header className="mb-8 max-w-xl">
+          <p className="text-xs font-semibold tracking-[0.2em] text-emerald-800 sm:text-sm">
+            {t("contact.eyebrow")}
+          </p>
+          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
+            {t("message.title")}
+          </h1>
+          <p className="mt-3 text-sm leading-7 text-slate-600 sm:text-base">
+            {t("message.description")}
+          </p>
+        </header>
 
-      <div className="flex flex-col gap-4 w-full">
-        <Label>{t("message.name")}</Label>
-        <Input
-          name="name"
-          type="text"
-          placeholder={t("message.placeholder.name")}
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-        />
-      </div>
+        <form onSubmit={sendEmail} className="flex flex-col gap-5">
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="contact-name" className="text-slate-700">{t("message.name")}</Label>
+            <Input
+              id="contact-name"
+              name="name"
+              type="text"
+              autoComplete="name"
+              placeholder={t("message.placeholder.name")}
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              className="h-11 border-slate-200 bg-white text-slate-900 placeholder:text-slate-400"
+              required
+            />
+          </div>
 
-      <div className="flex flex-col gap-4 w-full">
-        <Label>{t("message.email")}</Label>
-        <Input
-          name="email"
-          type="email"
-          placeholder={t("message.placeholder.email")}
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-      </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="contact-email" className="text-slate-700">{t("message.email")}</Label>
+            <Input
+              id="contact-email"
+              name="email"
+              type="email"
+              autoComplete="email"
+              placeholder={t("message.placeholder.email")}
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              className="h-11 border-slate-200 bg-white text-slate-900 placeholder:text-slate-400"
+              required
+            />
+          </div>
 
-      <div className="flex flex-col gap-4 w-full">
-        <Label>{t("message.message")}</Label>
-        <Textarea
-          name="message"
-          className="resize-none"
-          placeholder={t("message.placeholder.message")}
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          required
-        />
-      </div>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor="contact-message" className="text-slate-700">{t("message.message")}</Label>
+            <Textarea
+              id="contact-message"
+              name="message"
+              rows={5}
+              placeholder={t("message.placeholder.message")}
+              value={message}
+              onChange={(event) => setMessage(event.target.value)}
+              className="resize-y border-slate-200 bg-white text-slate-900 placeholder:text-slate-400"
+              required
+            />
+          </div>
 
-      <Button
-        variant="outline"
-        size="lg"
-        className="text-lg font-medium flex items-center gap-2 w-fit transition cursor-pointer"
-        type="submit"
-        disabled={!name || !email || !message || isLoading}
-      >
-        {isLoading ? (
-          <span className="flex items-center gap-2">
-            <span className="w-4 h-4 border-2 border-border border-t-transparent rounded-full animate-spin"></span>
-            {t("message.sending")}
-          </span>
-        ) : (
-          <>
-            {t("message.send")}
-            <Send className="w-4 h-4" />
-          </>
-        )}
-      </Button>
-    </form>
-    <Toaster />
+          <Button
+            type="submit"
+            size="lg"
+            disabled={!name.trim() || !email.trim() || !message.trim() || isLoading}
+            className="mt-1 min-h-12 w-fit rounded-xl bg-emerald-800 px-6 text-white hover:bg-emerald-900"
+          >
+            {isLoading ? t("message.sending") : t("message.send")}
+            <Send aria-hidden="true" size={16} />
+          </Button>
+        </form>
+      </section>
+      <Toaster />
     </>
   );
 }

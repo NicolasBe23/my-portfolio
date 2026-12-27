@@ -49,7 +49,6 @@
     "title": "Nicolas Silva",
     "description": "Full-Stack Developer"
   },
-
   "description": {
     "technologies": "Technologies I work with",
     "education": {
@@ -63,26 +62,22 @@
     "title": "My professional journey.",
     "intro": "My experience has grown from customer-facing work to frontend development and web systems.",
     "stack": "Stack",
-
     "dates": {
       "freelancer": "2025 – Present",
       "inflightit": "Feb – Jul 2025",
       "otica": "2021 – 2023"
     },
-
     "companies": {
       "inflightit": {
         "name": "InflightIT",
         "role": "Internship / Front End Developer",
         "description": "Development of software and web systems."
       },
-
       "otica-gireh": {
         "name": "Otica Girêh",
         "role": "Sales",
         "description": "Provided in-person customer service and product guidance (optical lenses and frames)."
       },
-
       "freelancer": {
         "name": "Freelancer",
         "role": "Front End Developer",
@@ -142,15 +137,14 @@
     }
   },
   "contact": {
-    "email": "nicolasbezerra13@gmail.com",
-    "social": {
-      "github": "GitHub",
-      "linkedin": "LinkedIn"
-    }
+    "eyebrow": "LET'S TALK",
+    "title": "Have a project in mind?",
+    "description": "I'm open to new opportunities, collaborations, and freelance projects. Let's talk and turn your idea into a great solution.",
+    "button": "Get in touch"
   },
   "message": {
-    "title": "I'm always open to new opportunities and ideas.",
-    "description": "If you have a project in mind, talk to me.",
+    "title": "Let's talk",
+    "description": "Tell me a little about your idea or project. I'll get back to you as soon as possible.",
     "name": "Name",
     "email": "Email",
     "message": "Message",
@@ -170,5 +164,9 @@
     "phone": "Phone",
     "github": "GitHub",
     "linkedin": "LinkedIn"
+  },
+  "footer": {
+    "copyright": "© {{year}} Nicolas Silva. All rights reserved.",
+    "socialLabel": "Professional social links"
   }
 }

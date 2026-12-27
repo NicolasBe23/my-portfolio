@@ -2,8 +2,8 @@ import AboutMe from "@/components/about/AboutMe";
 import Hero from "@/components/hero/Hero";
 import FeaturedProjects from "@/components/projects/FeaturedProjects";
 import TechStack from "@/components/tech-stack/TechStack";
+import ContactCta from "@/components/contact/ContactCta";
 import Experience from "./experience/page";
-import Message from "./message/page";
 
 export default function Home() {
   return (
@@ -13,9 +13,7 @@ export default function Home() {
       <TechStack />
       <Experience />
       <FeaturedProjects />
-      <div id="contact">
-        <Message />
-      </div>
+      <ContactCta />
     </div>
   );
 }

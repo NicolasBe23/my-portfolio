@@ -49,7 +49,6 @@
     "title": "Nicolas Silva",
     "description": "Engenheiro de Software"
   },
-
   "description": {
     "technologies": "Tecnologias que trabalho",
     "education": {
@@ -63,26 +62,22 @@
     "title": "Minha trajetória profissional.",
     "intro": "A minha experiência evoluiu do atendimento ao cliente para o desenvolvimento Frontend e de sistemas web.",
     "stack": "Tecnologias",
-
     "dates": {
       "freelancer": "2025 – Presente",
       "inflightit": "Fev – Jul 2025",
       "otica": "2021 – 2023"
     },
-
     "companies": {
       "inflightit": {
         "name": "InflightIT",
         "role": "Estágio / Desenvolvedor Front End",
         "description": "Desenvolvimento de software e sistemas web."
       },
-
       "otica-gireh": {
         "name": "Ótica Girêh",
         "role": "Vendedor",
         "description": "Atendimento presencial ao cliente e orientação na escolha de lentes e armações."
       },
-
       "freelancer": {
         "name": "Freelancer",
         "role": "Desenvolvedor Front End",
@@ -142,15 +137,14 @@
     }
   },
   "contact": {
-    "email": "nicolasbezerra13@gmail.com",
-    "social": {
-      "github": "GitHub",
-      "linkedin": "LinkedIn"
-    }
+    "eyebrow": "VAMOS CONVERSAR",
+    "title": "Tem um projeto em mente?",
+    "description": "Estou aberto a novas oportunidades, colaborações e projetos freelance. Vamos conversar e transformar sua ideia em uma ótima solução.",
+    "button": "Fale comigo"
   },
   "message": {
-    "title": "Estou sempre aberto a novas oportunidades e ideias.",
-    "description": "Se você tem um projeto em mente, fale comigo.",
+    "title": "Vamos conversar?",
+    "description": "Conte-me um pouco sobre sua ideia ou projeto. Responderei assim que possível.",
     "name": "Nome",
     "email": "Email",
     "message": "Mensagem",
@@ -170,5 +164,9 @@
     "phone": "Telefone",
     "github": "GitHub",
     "linkedin": "LinkedIn"
+  },
+  "footer": {
+    "copyright": "© {{year}} Nicolas Silva. Todos os direitos reservados.",
+    "socialLabel": "Redes profissionais"
   }
 }
